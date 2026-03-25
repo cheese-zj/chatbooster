@@ -3,6 +3,13 @@
   "name": "ChatBooster",
   "version": "0.1.0",
   "description": "Keeps long ChatGPT conversations responsive by collapsing older turns and restoring them in batches.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "ChatBooster settings",
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [

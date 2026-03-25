@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChatBooster Settings</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <section class="hero-card">
+        <p class="eyebrow">ChatBooster</p>
+        <h1>Keep long chats fast.</h1>
+        <p class="hero-copy">
+          Tune when collapsing starts and how much conversation stays visible.
+        </p>
+        <label class="toggle-row" for="enabled">
+          <span class="toggle-copy">
+            <span class="toggle-title">Boosting enabled</span>
+            <span class="toggle-note">Instantly applies to open ChatGPT tabs.</span>
+          </span>
+          <span class="toggle-control">
+            <input id="enabled" name="enabled" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <form id="settings-form" class="settings-grid">
+        <label class="field-card" for="minTurnsBeforeBoost">
+          <span class="field-label">Start boosting at</span>
+          <span class="field-hint">How many turns before older messages collapse.</span>
+          <input id="minTurnsBeforeBoost" name="minTurnsBeforeBoost" type="number" min="1" step="1" inputmode="numeric">
+        </label>
+
+        <label class="field-card" for="keepRecentTurns">
+          <span class="field-label">Keep visible</span>
+          <span class="field-hint">Newest turns that always stay on screen.</span>
+          <input id="keepRecentTurns" name="keepRecentTurns" type="number" min="1" step="1" inputmode="numeric">
+        </label>
+
+        <label class="field-card" for="loadMoreTurns">
+          <span class="field-label">Load older by</span>
+          <span class="field-hint">Turns restored each time the user clicks.</span>
+          <input id="loadMoreTurns" name="loadMoreTurns" type="number" min="1" step="1" inputmode="numeric">
+        </label>
+
+        <footer class="footer-bar">
+          <p id="status" class="status-text" aria-live="polite"></p>
+          <div class="button-row">
+            <button id="reset-button" class="ghost-button" type="button">Reset</button>
+            <button id="save-button" class="primary-button" type="submit">Save</button>
+          </div>
+        </footer>
+      </form>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

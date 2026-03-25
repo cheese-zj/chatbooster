@@ -12,6 +12,7 @@ It is a small, hackable MVP aimed at one problem: when threads get very long, Ch
 - Collapses older turns to reduce page clutter
 - Lets you reveal older turns gradually with `Load older`
 - Lets you fully restore the thread with `Show all`
+- Includes a settings popup so thresholds can be changed without editing code
 
 ## How it works
 
@@ -24,7 +25,19 @@ This first version uses DOM collapsing after ChatGPT has already rendered the pa
 
 This is the easiest version to ship and test.
 
-## Current behavior
+## Settings popup
+
+Click the ChatBooster extension icon to open a compact settings panel. From there you can:
+
+- enable or pause boosting
+- change the turn count where collapsing begins
+- change how many recent turns stay visible
+- change how many older turns load per click
+- reset everything back to defaults
+
+Open ChatGPT tabs react to saved settings automatically.
+
+## Current defaults
 
 - Starts boosting at `20` turns
 - Keeps the newest `12` turns visible
@@ -55,6 +68,9 @@ That can still help with layout and scroll cost, but the stronger version would 
 - [manifest.json](/Users/jameszhao/Documents/UnderGrad/chatbooster/manifest.json): Chrome extension manifest
 - [content.js](/Users/jameszhao/Documents/UnderGrad/chatbooster/content.js): message collapsing logic
 - [content.css](/Users/jameszhao/Documents/UnderGrad/chatbooster/content.css): inline banner styles
+- [popup.html](/Users/jameszhao/Documents/UnderGrad/chatbooster/popup.html): extension popup markup
+- [popup.css](/Users/jameszhao/Documents/UnderGrad/chatbooster/popup.css): popup interface styling
+- [popup.js](/Users/jameszhao/Documents/UnderGrad/chatbooster/popup.js): storage-backed settings logic
 
 ## Roadmap
 
